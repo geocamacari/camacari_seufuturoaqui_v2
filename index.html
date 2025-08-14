@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camaçari, seu Futuro é Aqui</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+        .section-title {
+            font-weight: 800;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .subsection-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .card-content {
+            flex-grow: 1;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .highlight-text {
+            font-weight: 700;
+            color: #4a00e0;
+        }
+        .lilac-title { color: #8e2de2; }
+        .violet-title { color: #4a00e0; }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+            margin-top: auto; /* Pushes chart to the bottom */
+        }
+        .credits {
+            background-color: #333;
+            color: #e0e0e0;
+            padding: 2rem;
+            margin-top: 2rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        .credits h3 {
+            font-weight: 600;
+            font-size: 1.00rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+        .credits p {
+            margin: 0.25rem 0;
+            color: #f0f2f5;
+            font-size: 0.875rem; /* Fonte menor para os créditos */
+        }
+        .tab-link {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-violet-600 to-indigo-700 text-white p-8 text-center rounded-b-2xl shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-extrabold">Camaçari, seu Futuro é Aqui</h1>
+        <p class="mt-2 text-lg">Agosto de 2025 (versão preliminar) | Prefeitura Municipal de Camaçari (https://www.camacari.ba.gov.br/)</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Introdução e Metodologia -->
+        <section id="intro" class="mb-12">
+            <h2 class="section-title violet-title">Visão Estratégica para Investidores</h2>
+            <div class="card">
+                <p class="mb-4">Este Fact Sheet foi desenvolvido para oferecer a empreendedores, investidores e executivos uma visão abrangente e estratégica do ambiente de negócios em Camaçari. Utilizando dados do Censo 2022 (IBGE) e estudos setoriais recentes, analisamos as vantagens comparativas e competitivas do município.</p>
+                <p>A metodologia consiste na compilação e análise de indicadores econômicos, demográficos, sociais e de infraestrutura, organizados em eixos estratégicos. O objetivo é fornecer um panorama claro das oportunidades, dos pontos fortes e do potencial de crescimento de Camaçari, subsidiando decisões de investimento em um dos territórios mais dinâmicos do Nordeste brasileiro.</p>
+            </div>
+        </section>
+
+        <!-- Abas de Navegação -->
+        <div class="mb-8 border-b border-gray-200">
+            <nav class="flex flex-wrap -mb-px" aria-label="Tabs">
+                <a href="#industria" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-1/3 md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Indústria e Tecnologia</a>
+                <a href="#turismo" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-1/3 md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Turismo e Cultura</a>
+                <a href="#comercio" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-1/3 md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Comércio e Serviços</a>
+                <a href="#imobiliario" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-1/3 md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Mercado Imobiliário</a>
+                <a href="#capital-humano" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-1/3 md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Capital Humano e Social</a>
+                <a href="#infraestrutura" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-1/3 md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Infraestrutura e Governança</a>
+                <a href="#economia-verde" class="tab-link border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 w-full md:w-auto text-center py-4 px-2 border-b-2 font-medium text-sm">Economia Verde e Agricultura</a>
+            </nav>
+        </div>
+
+        <!-- Conteúdo das Seções -->
+        <div id="tab-content">
+            <!-- Indústria e Tecnologias -->
+            <section id="industria" class="tab-pane">
+                <h2 class="section-title violet-title">Indústria e Tecnologias</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card lg:col-span-2">
+                        <div class="card-content">
+                            <h3 class="subsection-title lilac-title">Potência Econômica Regional</h3>
+                            <p>Camaçari possui o <span class="highlight-text">2º maior PIB da Bahia</span> e o 5º do Nordeste, com R$ 34 bilhões em 2021. O PIB per capita, superior a <span class="highlight-text">R$ 110 mil</span>, é um dos mais elevados do estado, refletindo a força de sua base industrial.</p>
+                        </div>
+                        <div class="chart-container mt-4"><canvas id="pibChart"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <h3 class="subsection-title lilac-title">Matriz Econômica</h3>
+                            <p>A Indústria de Transformação representa <span class="highlight-text">60,47%</span> do Valor Adicionado Bruto (VAB) do município, uma participação muito superior à média da Região Metropolitana de Salvador (34,49%).</p>
+                        </div>
+                        <div class="chart-container mt-4"><canvas id="vabChart"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Polo Industrial de Camaçari</h3>
+                        <p>Maior complexo industrial integrado do Hemisfério Sul, com mais de 90 empresas. Faturamento anual de <span class="highlight-text">US$ 15 bilhões</span>, respondendo por 15% das exportações da Bahia.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Hub de Eletromobilidade</h3>
+                        <p>A instalação da fábrica da <span class="highlight-text">BYD</span> consolida Camaçari como um polo de inovação e tecnologia automotiva, com previsão de gerar mais de <span class="highlight-text">20 mil empregos</span> e fomentar a qualificação para a Indústria 4.0.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Cidade Empreendedora</h3>
+                        <p>No Índice de Cidades Empreendedoras (ICE 2023), Camaçari é a <span class="highlight-text">6ª melhor cidade do Brasil para se investir na Indústria</span>, demonstrando um ambiente de negócios favorável e competitivo para o setor.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Turismo e Cultura -->
+            <section id="turismo" class="tab-pane hidden">
+                <h2 class="section-title violet-title">Turismo e Cultura: Destino de Excelência</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card bg-blue-50">
+                        <h3 class="subsection-title text-blue-800">Selo Internacional Bandeira Azul</h3>
+                        <p>As praias de <span class="highlight-text">Paraíso (Guarajuba)</span> e <span class="highlight-text">Espera (Itacimirim)</span> avançaram para a etapa internacional do Bandeira Azul, o mais prestigiado selo de qualidade para praias e marinas do mundo. A certificação atesta a excelência em gestão ambiental, qualidade da água, segurança e serviços.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Rotas Culturais e Tecnologia</h3>
+                        <p>A <span class="highlight-text">Rota Afro do Acarajé de Arembepe</span> valoriza o patrimônio imaterial e o afroempreendedorismo, contando com um aplicativo próprio para guiar os visitantes, unindo tradição e inovação.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Liderança e Planejamento</h3>
+                        <p>Camaçari sedia a Câmara Técnica de Turismo da Costa dos Coqueiros, liderando o planejamento regional. A gestão utiliza pesquisas de opinião em grandes eventos, como o Camaforró, para aprimorar a experiência turística de forma data-driven.</p>
+                    </div>
+                     <div class="card">
+                        <h3 class="subsection-title lilac-title">Patrimônio Histórico</h3>
+                        <p>Fundada em 1558, é uma das cidades mais antigas do Brasil. O Museu de Camassary e marcos como a Aldeia Hippie de Arembepe oferecem uma imersão cultural única. Eventos como o <span class="highlight-text">Festival do Dendê</span> valorizam a culinária de terreiro e a produção de comunidades quilombolas, como a Cordoaria, criando um produto turístico único e autêntico.</p>
+                    </div>
+                    <div class="card lg:col-span-2">
+                         <div class="card-content">
+                            <h3 class="subsection-title lilac-title">Crescimento e Potencial na Orla</h3>
+                            <p>O distrito de Abrantes cresceu <span class="highlight-text">+68,2%</span> (2010-2022), impulsionado pelo turismo e mercado imobiliário. A orla de 42km é um vetor de oportunidades para hotelaria, gastronomia e serviços.</p>
+                        </div>
+                        <div class="chart-container mt-4"><canvas id="popDistritoChart"></canvas></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comércio e Serviços -->
+            <section id="comercio" class="tab-pane hidden">
+                <h2 class="section-title violet-title">Comércio e Serviços</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Setor em Expansão</h3>
+                        <p>Terceiro maior Valor Adicionado Bruto (VAB) do Setor de Serviços na Bahia. O comércio atacadista tem peso relevante (37,8%), funcionando como entreposto logístico para o Polo Industrial.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Mercado Consumidor Robusto</h3>
+                        <p>Com uma população de <span class="highlight-text">300.372 habitantes</span> (Censo 2022) e a maior renda média da RMS, Camaçari possui um mercado consumidor com elevado potencial e alta regularidade de vendas.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Fomento ao Empreendedorismo</h3>
+                        <p>O programa <span class="highlight-text">"Acelera Camaçari"</span>, em parceria com o Sebrae e CAF, fortalece o ecossistema local. Iniciativas como o "Sedec nos Bairros" e o seminário Empretec (ONU) levam capacitação e crédito diretamente aos pequenos e microempreendedores.</p>
+                    </div>
+                     <div class="card">
+                        <h3 class="subsection-title lilac-title">Incentivos Fiscais</h3>
+                        <p>O programa <span class="highlight-text">"Invista em Camaçari"</span> oferece incentivos fiscais para novas empresas e expansões, com a contrapartida de contratar, no mínimo, 70% de mão de obra local, fortalecendo a economia da cidade.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Mercado Imobiliário -->
+            <section id="imobiliario" class="tab-pane hidden">
+                <h2 class="section-title violet-title">Mercado Imobiliário</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card lg:col-span-3">
+                        <div class="card-content">
+                            <h3 class="subsection-title lilac-title">Projeções de Crescimento Populacional</h3>
+                            <p>Camaçari deve continuar seu forte crescimento populacional. Os cenários projetam uma população entre <span class="highlight-text">386 mil e 455 mil habitantes até 2040</span>, indicando uma demanda contínua e crescente por moradias em todos os segmentos.</p>
+                        </div>
+                        <div class="chart-container mt-4"><canvas id="projecaoPopChart"></canvas></div>
+                    </div>
+                     <div class="card">
+                        <h3 class="subsection-title lilac-title">Vetor de Expansão na Orla</h3>
+                        <p>O crescimento acelerado do distrito de Abrantes evidencia a forte demanda por condomínios residenciais e empreendimentos de segunda moradia, atraindo investimentos de todo o país e do exterior.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Demanda na Sede</h3>
+                        <p>A Sede concentra 62% da população. A densidade demográfica real da cidade (excluindo o Polo) é de <span class="highlight-text">2.681,6 hab/km²</span>, comparável a grandes capitais, o que pressiona por adensamento, verticalização e novos projetos habitacionais.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Oportunidades em Habitação Social</h3>
+                        <p>O município possui um déficit habitacional quantitativo estimado em mais de <span class="highlight-text">16 mil unidades</span>. A reativação do programa Minha Casa, Minha Vida e programas municipais como o "Casa Melhor" criam oportunidades para o setor da construção civil.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Capital Humano e Social -->
+            <section id="capital-humano" class="tab-pane hidden">
+                <h2 class="section-title violet-title">Capital Humano e Social</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Perfil Demográfico Jovem</h3>
+                        <p>População com idade mediana de <span class="highlight-text">34 anos</span> e o menor índice de envelhecimento da RMS (32,04). Isso representa um bônus demográfico, com grande potencial de força de trabalho e dinamismo para a economia.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                           <h3 class="subsection-title lilac-title">Composição Étnico-Racial</h3>
+                           <p>Camaçari é uma cidade majoritariamente negra, com <span class="highlight-text">84%</span> da população autodeclarada preta ou parda. Políticas de equidade racial são um pilar para o desenvolvimento inclusivo.</p>
+                        </div>
+                        <div class="chart-container mt-4"><canvas id="etniaChart"></canvas></div>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Populações Tradicionais</h3>
+                        <p>O município abriga <span class="highlight-text">1.610 quilombolas</span> e <span class="highlight-text">4.833 indígenas</span>, representando uma rica diversidade cultural e um ativo para o desenvolvimento de projetos de etnoturismo e economia criativa.</p>
+                    </div>
+                     <div class="card">
+                        <h3 class="subsection-title lilac-title">Mão de Obra Qualificada</h3>
+                        <p>Salário médio de <span class="highlight-text">3,3 salários mínimos</span>, o maior da RMS, atraindo profissionais qualificados. Parcerias com SENAI e IFBA para formação alinhada às demandas da indústria 4.0 e da BYD.</p>
+                    </div>
+                    <div class="card lg:col-span-2">
+                        <h3 class="subsection-title lilac-title">Excelentes Indicadores de Desenvolvimento</h3>
+                        <p>No Índice FIRJAN (IFDM), Camaçari está entre os 9 municípios da Bahia com a maior nota, com avaliação de desenvolvimento "moderado" a "alto" em Emprego & Renda, Saúde e Educação, superando a média estadual.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Infraestrutura e Governança -->
+            <section id="infraestrutura" class="tab-pane hidden">
+                <h2 class="section-title violet-title">Infraestrutura e Governança</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Mobilidade Integrada</h3>
+                        <p>O Sistema <span class="highlight-text">Conecta Camaçari</span> modernizou o transporte público. A cidade possui eixos rodoviários estratégicos (BA-099, BA-512) e estudos para ampliação do VLT, fortalecendo a conexão metropolitana.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Hub Logístico</h3>
+                        <p>Identificada como um dos 18 municípios baianos com altíssimo potencial para se tornar um centro logístico. O avanço na regularização de endereços (CEP) otimiza as operações de entrega e logística.</p>
+                    </div>
+                     <div class="card">
+                        <h3 class="subsection-title lilac-title">Segurança para Todos</h3>
+                        <p>O serviço do <span class="highlight-text">Salvamar</span>, coordenado pela Defesa Civil, realiza um trabalho contínuo de alerta e segurança nas praias. O município participa ativamente de campanhas globais de prevenção, como a "Go Blue".</p>
+                    </div>
+                    <div class="card lg:col-span-3">
+                        <h3 class="subsection-title lilac-title">Governança Sólida e Capacidade de Investimento</h3>
+                        <p>O planejamento é orientado pelo PDDU-S, com parcerias estratégicas com SEBRAE, FIEB e CAF. As projeções fiscais indicam uma capacidade de investimento anual que pode superar <span class="highlight-text">R$ 1 bilhão até 2033</span>, um diferencial para a execução de grandes projetos de infraestrutura.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Economia Verde e Agricultura -->
+            <section id="economia-verde" class="tab-pane hidden">
+                <h2 class="section-title violet-title">Economia Verde e Agricultura</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Transição Energética</h3>
+                        <p>O SENAI CIMATEC Park, localizado no Polo, é um centro de competência para o desenvolvimento de <span class="highlight-text">Hidrogênio Verde (H2V)</span>, posicionando Camaçari na vanguarda da transição energética e da economia de baixo carbono.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Preservação e Sustentabilidade</h3>
+                        <p>Além do selo Bandeira Azul, o município possui importantes APAs e abriga uma base do <span class="highlight-text">Projeto Tamar</span>. O planejamento (PDDU-S) busca conciliar desenvolvimento com a preservação da Mata Atlântica.</p>
+                    </div>
+                     <div class="card">
+                        <h3 class="subsection-title lilac-title">Apoio à Agricultura Familiar</h3>
+                        <p>A Secretaria de Agricultura e Pesca (Sedap) promove ações de fortalecimento do setor, com assistência técnica, entrega de equipamentos e fomento a programas como o PAA (Programa de Aquisição de Alimentos), beneficiando mais de 300 agricultores, pescadores e marisqueiras.</p>
+                    </div>
+                    <div class="card">
+                        <h3 class="subsection-title lilac-title">Potencial na Agropecuária</h3>
+                        <p>Embora com participação menor no PIB (0,07%), o setor rural apresenta oportunidades em nichos de mercado, como a produção de mel e ovos de codorna. A valorização da tilápia e o crescimento do rebanho bovino indicam potencial para investimentos em agronegócio sustentável.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Síntese e Destaques -->
+        <section id="sintese" class="mt-12">
+            <h2 class="section-title violet-title">Síntese de Destaques para o Investidor</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card bg-teal-50 border-l-4 border-teal-500">
+                    <h4 class="font-bold text-teal-800">Economia Robusta</h4>
+                    <p class="text-teal-700">2º maior PIB da Bahia, com forte base industrial e setor de serviços em expansão.</p>
+                </div>
+                <div class="card bg-amber-50 border-l-4 border-amber-500">
+                    <h4 class="font-bold text-amber-800">Localização Estratégica</h4>
+                    <p class="text-amber-700">Posição privilegiada na RMS, com infraestrutura logística que conecta o município aos principais mercados.</p>
+                </div>
+                <div class="card bg-sky-50 border-l-4 border-sky-500">
+                    <h4 class="font-bold text-sky-800">Potencial de Crescimento</h4>
+                    <p class="text-sky-700">Forte atração migratória e projeções populacionais que garantem demanda futura em todos os setores.</p>
+                </div>
+                <div class="card bg-rose-50 border-l-4 border-rose-500">
+                    <h4 class="font-bold text-rose-800">Ambiente de Inovação</h4>
+                    <p class="text-rose-700">Vetor de desenvolvimento em eletromobilidade (BYD) e energias renováveis (Hidrogênio Verde).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Créditos -->
+        <div class="credits">
+            <h3>REALIZAÇÃO:</h3>
+            <p>Fábio Moura Costa – Urbanista e Msc. em Geografia</p>
+            <p>Coordenadoria de Planejamento e Projetos (CPP)</p>
+            <p>Diretoria de Urbanismo (DIRURB)</p>
+            <p>Secretaria de Desenvolvimento Urbano e Meio Ambiente (SEDUR) / PMC</p>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lógica para as abas
+            const tabLinks = document.querySelectorAll('.tab-link');
+            const tabPanes = document.querySelectorAll('.tab-pane');
+
+            tabLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    tabLinks.forEach(l => {
+                        l.classList.remove('border-indigo-500', 'text-indigo-600', 'font-bold');
+                        l.classList.add('border-transparent', 'text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+                    });
+                    link.classList.add('border-indigo-500', 'text-indigo-600', 'font-bold');
+                    link.classList.remove('border-transparent', 'text-gray-500');
+
+                    const targetId = link.getAttribute('href').substring(1);
+                    tabPanes.forEach(pane => {
+                        if (pane.id === targetId) {
+                            pane.classList.remove('hidden');
+                        } else {
+                            pane.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+            
+            if (tabLinks.length > 0) {
+                tabLinks[0].click();
+            }
+
+            // --- GRÁFICOS ---
+            const defaultFontColor = '#333';
+            Chart.defaults.color = defaultFontColor;
+            Chart.defaults.font.family = "'Inter', sans-serif";
+            
+            // Gráfico PIB
+            new Chart(document.getElementById('pibChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Salvador', 'Camaçari', 'Feira de Santana', 'Outras Capitais NE'],
+                    datasets: [{
+                        label: 'PIB em Bilhões de R$ (2021)',
+                        data: [69.9, 34.1, 17.1, 25],
+                        backgroundColor: ['#43a047', '#8e2de2', '#f44336', '#ff9800'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, title: { display: true, text: 'Comparativo de PIB (2021)', font: { size: 14 } } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Gráfico VAB
+            new Chart(document.getElementById('vabChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Indústria', 'Serviços', 'Adm. Pública', 'Agropecuária'],
+                    datasets: [{
+                        data: [60.47, 30.0, 9.46, 0.07],
+                        backgroundColor: ['#4a00e0', '#00acc1', '#fbc02d', '#6d4c41'],
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Distribuição do VAB (2021)', font: { size: 14 } } }
+                }
+            });
+
+            // Gráfico Crescimento Populacional por Distrito
+            new Chart(document.getElementById('popDistritoChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Abrantes', 'Monte Gordo', 'Sede'],
+                    datasets: [{
+                        label: 'Crescimento Populacional (%) 2010-2022',
+                        data: [68.2, 19.0, 13.9],
+                        backgroundColor: ['#d81b60', '#1e88e5', '#ffc107'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false }, title: { display: true, text: 'Crescimento por Distrito (2010-2022)', font: { size: 14 } } }
+                }
+            });
+            
+            // Gráfico Projeção Populacional
+            new Chart(document.getElementById('projecaoPopChart'), {
+                type: 'line',
+                data: {
+                    labels: ['2022', '2030', '2033', '2040'],
+                    datasets: [
+                    {
+                        label: 'Conservador', data: [300372, 338640, 352991, 386475],
+                        borderColor: '#f9a825', backgroundColor: 'rgba(249, 168, 37, 0.1)',
+                        fill: true, tension: 0.1
+                    },
+                    {
+                        label: 'Intermediário', data: [300372, 345618, 364242, 413205],
+                        borderColor: '#29b6f6', backgroundColor: 'rgba(41, 182, 246, 0.1)',
+                        fill: true, tension: 0.1
+                    },
+                    {
+                        label: 'Acelerado', data: [300372, 369252, 395082, 455352],
+                        borderColor: '#ef5350', backgroundColor: 'rgba(239, 83, 80, 0.1)',
+                        fill: true, tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'top' }, title: { display: true, text: 'Cenários de Projeção Populacional (2022-2040)', font: { size: 16 } } },
+                    scales: { y: { ticks: { callback: value => (value / 1000) + 'k' } } }
+                }
+            });
+
+            // Gráfico Composição Étnica
+            new Chart(document.getElementById('etniaChart'), {
+                type: 'pie',
+                data: {
+                    labels: ['Pardos', 'Pretos', 'Brancos', 'Outros'],
+                    datasets: [{
+                        data: [56.0, 28.0, 15.6, 0.4],
+                        backgroundColor: ['#8d6e63', '#3e2723', '#ffecb3', '#9e9e9e'],
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' }, title: { display: true, text: 'Autodeclaração Étnico-Racial (2022)', font: { size: 14 } } }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
